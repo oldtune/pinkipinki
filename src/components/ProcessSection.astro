@@ -1,44 +1,30 @@
 ---
+import specimenImg from '../assets/specimen.jpg';
 ---
 
-<section class="py-10 px-10">
-  <div class="max-w-[1200px] mx-auto grid grid-cols-2 gap-0 items-stretch">
+<section class="py-10 px-6 md:px-10">
+  <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch">
 
-    <!-- Left: image placeholder -->
-    <div
-      class="relative overflow-hidden"
-      style="aspect-ratio: 4/3; background: #0f0d0c; min-height: 420px;"
-    >
-      <div
-        class="absolute inset-0"
-        style="background:
-          radial-gradient(ellipse 55% 50% at 30% 65%, rgba(180,40,60,0.20) 0%, transparent 65%),
-          radial-gradient(ellipse 40% 35% at 70% 35%, rgba(80,30,140,0.18) 0%, transparent 60%),
-          radial-gradient(ellipse 30% 25% at 50% 50%, rgba(40,120,80,0.10) 0%, transparent 55%),
-          radial-gradient(ellipse 60% 70% at 20% 80%, rgba(100,20,40,0.15) 0%, transparent 60%),
-          linear-gradient(180deg, #0f0d0c 0%, #120e0c 100%);"
-      ></div>
-      <!-- shelf/bottle suggestion lines -->
-      <div class="absolute inset-0 flex flex-col justify-end pb-10 px-8 gap-2">
-        <div class="w-full" style="height: 1px; background: rgba(200,54,74,0.12);"></div>
-        <div class="w-3/4" style="height: 1px; background: rgba(200,54,74,0.08); margin-top: 60px;"></div>
-      </div>
-      <!-- bottom vignette -->
-      <div class="absolute inset-0" style="box-shadow: inset 0 0 70px rgba(12,10,9,0.5); background: linear-gradient(to right, transparent 70%, #0c0a09 100%);"></div>
+    <!-- Left: image -->
+    <div class="relative overflow-hidden" style="min-height: 320px; background: #0f0d0c;">
+      <img
+        src={specimenImg.src}
+        alt="Specimen preparation"
+        class="w-full h-full object-cover"
+        style="position: absolute; inset: 0;"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to right, transparent 70%, #0c0a09 100%); box-shadow: inset 0 0 70px rgba(12,10,9,0.4);"></div>
     </div>
 
     <!-- Right: text content -->
-    <div
-      class="flex flex-col justify-center gap-6 pl-20 pr-4"
-      style="background: #0c0a09;"
-    >
+    <div class="flex flex-col justify-center gap-6 py-12 lg:py-0 lg:pl-20 lg:pr-4">
       <span class="text-[10px] tracking-[0.28em] uppercase text-accent">
         The Ancient Art
       </span>
 
       <h2
         class="font-display text-cream font-light leading-[1.1]"
-        style="font-size: clamp(2rem, 3vw, 2.7rem);"
+        style="font-size: clamp(1.8rem, 3vw, 2.7rem);"
       >
         Revealing the<br />
         Invisible<br />
