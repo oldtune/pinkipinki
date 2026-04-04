@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SimpleFooter from '../components/SimpleFooter.astro';
+import specimenImg from '../assets/specimen.jpg';
+---
+
+<Layout>
+  <Navbar activePage="about" />
+  <main>
+
+    <PageHeader
+      label="Our Story"
+      title="About Ossuary"
+      subtitle="Where the boundaries between science and art dissolve into something quietly extraordinary."
+    />
+
+    <!-- Divider -->
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10">
+      <div style="height: 1px; background: rgba(255,255,255,0.06);"></div>
+    </div>
+
+    <!-- Mission section -->
+    <section class="py-20 md:py-28 px-6 md:px-10">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-sm" style="background: #0f0d0c;">
+          <img src={specimenImg.src} alt="Specimen" class="w-full h-full object-cover" />
+          <div class="absolute inset-0" style="box-shadow: inset 0 0 70px rgba(12,10,9,0.5);"></div>
+        </div>
+        <div class="flex flex-col gap-6">
+          <span class="text-[10px] tracking-[0.28em] uppercase text-accent">Our Mission</span>
+          <h2 class="font-display text-cream font-light leading-[1.1]" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">
+            Revealing What<br />Lies Beneath
+          </h2>
+          <div class="flex flex-col gap-4">
+            <p class="text-cream/45 text-[13px] leading-loose">
+              Ossuary was founded on a single conviction: that the hidden architecture of living things
+              deserves to be seen. We are a small collective of naturalists, artists, and scientists
+              united by a reverence for the natural world and the ancient craft of diaphonization.
+            </p>
+            <p class="text-cream/45 text-[13px] leading-loose">
+              Every specimen in our collection tells a story — not of death, but of structure, of
+              elegance, of the extraordinary engineering that underlies even the smallest creature.
+              We exist to share that story with those who are willing to look closely.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diaphonization section -->
+    <section class="py-20 md:py-28 px-6 md:px-10" style="background: #100e0d;">
+      <div class="max-w-[800px] mx-auto text-center flex flex-col gap-8">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-accent">The Process</span>
+        <h2 class="font-display text-cream font-light leading-[1.1]" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">
+          The Ancient Art of Diaphonization
+        </h2>
+        <div class="flex flex-col gap-5 text-left">
+          <p class="text-cream/45 text-[13px] leading-loose">
+            Diaphonization — from the Greek <em class="text-cream/60" style="font-family: 'Cormorant Garamond', serif;">diaphanes</em>, meaning transparent — is a preparation
+            technique that renders soft tissue invisible while staining bone and cartilage in vivid,
+            contrasting colors. The result is a creature simultaneously present and absent: its flesh
+            dissolved away, its skeleton glowing crimson, its cartilage shimmering in electric blue.
+          </p>
+          <p class="text-cream/45 text-[13px] leading-loose">
+            The process begins with careful fixation and enzymatic clearing using a solution of trypsin,
+            which gently digests the muscle tissue over the course of several weeks. Alizarin red S is
+            then introduced to bind to calcium in the bones, while alcian blue binds selectively to the
+            proteoglycans within cartilage. Finally, the specimen is cleared through a glycerin series
+            until the tissue reaches a state of near-perfect transparency.
+          </p>
+          <p class="text-cream/45 text-[13px] leading-loose">
+            The technique requires patience measured in weeks, not hours. Temperature, concentration,
+            and timing must be monitored continuously. A single miscalculation can cloud the tissue
+            irrecoverably. It is, in every sense, an alchemical discipline — part science, part intuition,
+            part devotion.
+          </p>
+          <p class="text-cream/45 text-[13px] leading-loose">
+            Each completed specimen is preserved indefinitely in pharmaceutical-grade glycerin and sealed
+            in hand-blown borosilicate glass. Stored away from direct light, a properly prepared
+            diaphonized specimen will retain its clarity and color for generations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values section -->
+    <section class="py-20 md:py-28 px-6 md:px-10">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="flex flex-col items-center gap-3 text-center mb-16">
+          <span class="text-[10px] tracking-[0.28em] uppercase text-accent">What We Stand For</span>
+          <h2 class="font-display text-cream font-light" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">
+            Our Principles
+          </h2>
+        </div>
+
+        <div style="height: 1px; background: rgba(255,255,255,0.06);" class="mb-14"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {[
+            {
+              title: 'Ethical Stewardship',
+              body: 'No specimen in our collection was taken from the wild. Every animal is naturally deceased, sourced through partnerships with licensed wildlife rehabilitators, research institutions, and zoological facilities. We maintain full documentation for every piece.',
+            },
+            {
+              title: 'Scientific Integrity',
+              body: 'Our preparation methods follow established protocols used in academic herpetology and ichthyology labs. Each specimen is catalogued with its common name, Latin binomial, provenance, and date of preparation — the same standards applied in natural history museums.',
+            },
+            {
+              title: 'Permanence by Design',
+              body: 'We refuse to rush. A specimen that will exist for a century deserves weeks of careful preparation. We use only archival-grade materials — borosilicate glass, pharmaceutical glycerin, UV-resistant seals — so that what we create endures.',
+            },
+          ].map(({ title, body }) => (
+            <div class="flex flex-col gap-4">
+              <h3 class="font-display text-cream text-xl font-light">{title}</h3>
+              <div style="height: 1px; width: 32px; background: #c8364a;"></div>
+              <p class="text-cream/40 text-[12.5px] leading-relaxed">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing note -->
+    <section
+      class="py-20 md:py-24 px-6 md:px-10 text-center relative overflow-hidden"
+      style="background: linear-gradient(180deg, #0c0a09 0%, #12090b 50%, #0c0a09 100%);"
+    >
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(200,54,74,0.05) 0%, transparent 70%);"></div>
+      <div class="max-w-[580px] mx-auto relative z-10 flex flex-col gap-6">
+        <p class="font-display text-cream/70 font-light italic leading-relaxed" style="font-size: clamp(1.2rem, 2.5vw, 1.6rem);">
+          "The skeleton is not the remnant of the living thing — it is its most enduring truth."
+        </p>
+        <span class="text-[11px] tracking-[0.2em] uppercase text-cream/25">— Ossuary</span>
+        <a
+          href="/collection"
+          class="self-center mt-4 inline-flex items-center gap-2 px-6 py-3 text-[11px] tracking-[0.18em] uppercase text-accent hover:bg-accent hover:text-cream transition-all duration-300"
+          style="border: 1px solid #c8364a;"
+        >
+          Explore the Collection
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+  <SimpleFooter />
+</Layout>

@@ -23,10 +23,10 @@ const footerLinks = {
 
 <footer style="border-top: 1px solid rgba(255,255,255,0.06);">
   <!-- Main footer content -->
-  <div class="max-w-[1200px] mx-auto px-10 py-16 grid grid-cols-[1.8fr_1fr_1fr_1fr] gap-12">
+  <div class="max-w-[1200px] mx-auto px-6 md:px-10 py-12 md:py-16 grid grid-cols-2 md:grid-cols-[1.8fr_1fr_1fr_1fr] gap-10 md:gap-12">
 
-    <!-- Brand -->
-    <div class="flex flex-col gap-4">
+    <!-- Brand (full width on mobile) -->
+    <div class="col-span-2 md:col-span-1 flex flex-col gap-4">
       <a href="/" class="font-display text-cream tracking-[0.32em] uppercase text-sm font-medium">
         Ossuary
       </a>
@@ -61,14 +61,13 @@ const footerLinks = {
 
   <!-- Bottom bar -->
   <div
-    class="max-w-[1200px] mx-auto px-10 py-5 flex items-center justify-between"
+    class="max-w-[1200px] mx-auto px-6 md:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-4"
     style="border-top: 1px solid rgba(255,255,255,0.05);"
   >
     <p class="text-[11px] text-cream/25">
       &copy; {new Date().getFullYear()} Ossuary. All rights reserved.
     </p>
 
-    <!-- Social icons -->
     <div class="flex items-center gap-5">
       <a href="#" aria-label="Instagram" class="text-cream/30 hover:text-cream transition-colors duration-200">
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">

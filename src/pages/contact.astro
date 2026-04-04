@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm';
+import SimpleFooter from '../components/SimpleFooter.astro';
+---
+
+<Layout>
+  <Navbar activePage="contact" />
+  <main>
+
+    <PageHeader
+      label="Get in Touch"
+      title="Contact Us"
+      subtitle="Questions about a specimen, a custom commission, or something else entirely — we'd like to hear from you."
+    />
+
+    <!-- Divider -->
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10">
+      <div style="height: 1px; background: rgba(255,255,255,0.06);"></div>
+    </div>
+
+    <!-- Contact body -->
+    <section class="py-20 md:py-28 px-6 md:px-10">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-20">
+
+        <!-- Left: info -->
+        <div class="flex flex-col gap-10">
+
+          <div class="flex flex-col gap-3">
+            <span class="text-[10px] tracking-[0.28em] uppercase text-accent">Response Time</span>
+            <p class="text-cream/50 text-[13px] leading-relaxed">
+              We respond to all enquiries within two business days. For time-sensitive matters
+              regarding a listed specimen, please note that in your message.
+            </p>
+          </div>
+
+          <div style="height: 1px; background: rgba(255,255,255,0.06);"></div>
+
+          {[
+            {
+              icon: `<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>`,
+              label: 'Studio Location',
+              value: 'Available by appointment only',
+              sub: 'Address provided upon confirmation',
+            },
+            {
+              icon: `<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>`,
+              label: 'Email',
+              value: 'enquiries@ossuary.example',
+              sub: 'For general enquiries and commissions',
+            },
+            {
+              icon: `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
+              label: 'Studio Hours',
+              value: 'Tuesday – Saturday',
+              sub: '10:00 – 18:00 local time',
+            },
+          ].map(({ icon, label, value, sub }) => (
+            <div class="flex items-start gap-4">
+              <div
+                class="w-9 h-9 flex items-center justify-center flex-shrink-0 mt-0.5"
+                style="border: 1px solid rgba(200,54,74,0.22); background: rgba(200,54,74,0.06);"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8364a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={icon} />
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-[10px] tracking-[0.2em] uppercase text-cream/35">{label}</span>
+                <span class="text-cream text-[13px]">{value}</span>
+                <span class="text-cream/35 text-[11px]">{sub}</span>
+              </div>
+            </div>
+          ))}
+
+        </div>
+
+        <!-- Right: form -->
+        <div>
+          <ContactForm client:only="react" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ teaser -->
+    <section class="pb-20 px-6 md:px-10">
+      <div class="max-w-[1200px] mx-auto">
+        <div
+          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 px-8 py-7"
+          style="border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.01);"
+        >
+          <div class="flex flex-col gap-1">
+            <p class="text-cream text-[14px] font-medium">Have a common question?</p>
+            <p class="text-cream/40 text-[12px]">Browse our FAQ for answers about care, shipping, and ethics.</p>
+          </div>
+          <a
+            href="/faq"
+            class="flex items-center gap-2 px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase text-cream/50 hover:text-cream transition-colors duration-200 shrink-0"
+            style="border: 1px solid rgba(255,255,255,0.12);"
+          >
+            View FAQ
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <SimpleFooter />
+</Layout>

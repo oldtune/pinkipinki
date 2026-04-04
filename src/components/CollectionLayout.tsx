@@ -36,12 +36,8 @@ const ITEMS_PER_PAGE = 6;
 
 function CardSpecimenImage() {
   return (
-    <div className="relative w-full aspect-[4/3] overflow-hidden" style={{ background: '#0f0d0c' }}>
-      <img
-        src={specimenImg.src}
-        alt="Diaphonized specimen"
-        className="w-full h-full object-cover"
-      />
+    <div className="relative w-full aspect-[4/3] overflow-hidden bg-surface">
+      <img src={specimenImg.src} alt="Diaphonized specimen" className="w-full h-full object-cover" />
       <div className="absolute inset-0" style={{ boxShadow: 'inset 0 0 40px rgba(12,10,9,0.45)' }} />
     </div>
   );
@@ -56,19 +52,13 @@ function CollectionCard({ specimen }: { specimen: Specimen }) {
         </div>
       </div>
       <div className="flex flex-col gap-1 pt-4 px-0.5">
-        <h3
-          className="text-cream leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.05rem', fontWeight: 400 }}
-        >
+        <h3 className="font-display font-normal text-cream text-[1.05rem] leading-tight">
           {specimen.name}
         </h3>
-        <p
-          className="text-muted text-[11px]"
-          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: 'italic' }}
-        >
+        <p className="font-display italic text-muted text-[11px]">
           {specimen.latinName}
         </p>
-        <p className="text-accent text-[13px] mt-0.5" style={{ fontWeight: 300 }}>
+        <p className="text-accent font-light text-[13px] mt-0.5">
           {specimen.priceDisplay}
         </p>
       </div>
@@ -83,12 +73,9 @@ function Checkbox({ checked, onChange, label }: { checked: boolean; onChange: ()
         role="checkbox"
         aria-checked={checked}
         onClick={onChange}
-        className="w-[16px] h-[16px] flex-shrink-0 flex items-center justify-center transition-all duration-150"
-        style={{
-          border: checked ? 'none' : '1px solid rgba(255,255,255,0.18)',
-          background: checked ? '#c8364a' : 'transparent',
-          borderRadius: '2px',
-        }}
+        className={`w-4 h-4 flex-shrink-0 flex items-center justify-center rounded-[2px] transition-all duration-150 ${
+          checked ? 'bg-accent border-0' : 'bg-transparent border border-white/20'
+        }`}
       >
         {checked && (
           <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
@@ -96,12 +83,19 @@ function Checkbox({ checked, onChange, label }: { checked: boolean; onChange: ()
           </svg>
         )}
       </button>
-      <span
-        className={`text-[12.5px] transition-colors duration-150 ${checked ? 'text-cream font-medium' : 'text-cream/50 group-hover:text-cream/75'}`}
-      >
+      <span className={`text-[12.5px] transition-colors duration-150 ${checked ? 'text-cream font-medium' : 'text-cream/50 group-hover:text-cream/75'}`}>
         {label}
       </span>
     </label>
+  );
+}
+
+function SidebarSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <h3 className="font-display font-normal text-cream text-[13px]">{title}</h3>
+      {children}
+    </div>
   );
 }
 
@@ -113,6 +107,7 @@ export default function CollectionLayout() {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState('Featured');
   const [currentPage, setCurrentPage] = useState(1);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const toggleCategory = (cat: string) => {
     setCurrentPage(1);
@@ -149,122 +144,98 @@ export default function CollectionLayout() {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const activeFilterCount =
+    selectedCategories.length + (selectedSize ? 1 : 0) + (minPrice > 0 || maxPrice < 5000 ? 1 : 0);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-10 pb-20">
-      <div className="flex gap-14">
+    <div className="max-w-[1200px] mx-auto px-6 md:px-10 pb-20">
 
-        {/* ── Sidebar ────────────────────────────────── */}
-        <aside className="flex-shrink-0 flex flex-col gap-8" style={{ width: '220px' }}>
+      {/* Mobile filter toggle */}
+      <div className="lg:hidden mb-6">
+        <button
+          onClick={() => setFiltersOpen(f => !f)}
+          className={`btn-ghost ${filtersOpen ? 'text-cream' : ''}`}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+          </svg>
+          Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+            className={`transition-transform duration-200 ${filtersOpen ? 'rotate-180' : ''}`}>
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-14">
+
+        {/* ── Sidebar ─────────────────────────────── */}
+        <aside className={`lg:flex flex-col gap-8 flex-shrink-0 w-full lg:w-[220px] ${filtersOpen ? 'flex' : 'hidden'} lg:flex`}>
 
           {/* Search */}
-          <div
-            className="flex items-center gap-3 px-4 py-2.5"
-            style={{ border: '1px solid rgba(255,255,255,0.10)', background: 'rgba(255,255,255,0.03)' }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(232,224,213,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
-              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          <div className="panel flex items-center gap-3 px-4 py-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 text-cream/35">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
             <input
               type="text"
               placeholder="Search specimens..."
               value={search}
               onChange={e => { setSearch(e.target.value); setCurrentPage(1); }}
-              className="bg-transparent outline-none text-[12px] text-cream placeholder-cream/25 w-full"
+              className="bg-transparent outline-none text-[12px] text-cream placeholder:text-cream/25 w-full"
             />
           </div>
 
           {/* Category */}
-          <div className="flex flex-col gap-4">
-            <h3
-              className="text-cream text-[13px]"
-              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400 }}
-            >
-              Category
-            </h3>
+          <SidebarSection title="Category">
             <div className="flex flex-col gap-3">
-              <Checkbox
-                checked={allSelected}
-                onChange={() => { setSelectedCategories([]); setCurrentPage(1); }}
-                label="All Specimens"
-              />
+              <Checkbox checked={allSelected} onChange={() => { setSelectedCategories([]); setCurrentPage(1); }} label="All Specimens" />
               {CATEGORIES.map(cat => (
-                <Checkbox
-                  key={cat}
-                  checked={selectedCategories.includes(cat)}
-                  onChange={() => toggleCategory(cat)}
-                  label={cat}
-                />
+                <Checkbox key={cat} checked={selectedCategories.includes(cat)} onChange={() => toggleCategory(cat)} label={cat} />
               ))}
             </div>
-          </div>
+          </SidebarSection>
 
           {/* Price Range */}
-          <div className="flex flex-col gap-4">
-            <h3
-              className="text-cream text-[13px]"
-              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400 }}
-            >
-              Price Range
-            </h3>
+          <SidebarSection title="Price Range">
             <div className="flex items-center gap-3">
               <input
                 type="text"
                 value={`$${minPrice}`}
-                onChange={e => {
-                  const v = parseInt(e.target.value.replace(/\D/g, '')) || 0;
-                  setMinPrice(v);
-                  setCurrentPage(1);
-                }}
-                className="w-full bg-transparent outline-none text-[12px] text-cream/60 text-center py-1.5"
-                style={{ border: '1px solid rgba(255,255,255,0.10)' }}
+                onChange={e => { setMinPrice(parseInt(e.target.value.replace(/\D/g, '')) || 0); setCurrentPage(1); }}
+                className="field text-center py-1.5"
               />
               <input
                 type="text"
                 value={maxPrice >= 5000 ? '$5000+' : `$${maxPrice}`}
-                onChange={e => {
-                  const raw = e.target.value.replace(/\D/g, '');
-                  const v = parseInt(raw) || 0;
-                  setMaxPrice(v === 0 ? 5000 : v);
-                  setCurrentPage(1);
-                }}
-                className="w-full bg-transparent outline-none text-[12px] text-cream/60 text-center py-1.5"
-                style={{ border: '1px solid rgba(255,255,255,0.10)' }}
+                onChange={e => { const v = parseInt(e.target.value.replace(/\D/g, '')) || 0; setMaxPrice(v === 0 ? 5000 : v); setCurrentPage(1); }}
+                className="field text-center py-1.5"
               />
             </div>
-          </div>
+          </SidebarSection>
 
           {/* Size */}
-          <div className="flex flex-col gap-4">
-            <h3
-              className="text-cream text-[13px]"
-              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400 }}
-            >
-              Size
-            </h3>
+          <SidebarSection title="Size">
             <div className="flex items-center gap-2">
               {SIZES.map(size => (
                 <button
                   key={size}
                   onClick={() => { setSelectedSize(selectedSize === size ? null : size); setCurrentPage(1); }}
-                  className="px-3 py-1.5 text-[11px] tracking-wide transition-all duration-150"
-                  style={{
-                    border: '1px solid',
-                    borderColor: selectedSize === size ? '#c8364a' : 'rgba(255,255,255,0.14)',
-                    background: selectedSize === size ? 'rgba(200,54,74,0.12)' : 'transparent',
-                    color: selectedSize === size ? '#e05070' : 'rgba(232,224,213,0.45)',
-                  }}
+                  className={`px-3 py-1.5 text-[11px] tracking-wide border transition-all duration-150 ${
+                    selectedSize === size
+                      ? 'border-accent bg-accent/10 text-accent-light'
+                      : 'border-white/15 bg-transparent text-cream/45 hover:text-cream/70'
+                  }`}
                 >
                   {size}
                 </button>
               ))}
             </div>
-          </div>
+          </SidebarSection>
 
         </aside>
 
-        {/* ── Main Content ───────────────────────────── */}
+        {/* ── Main Content ─────────────────────────── */}
         <div className="flex-1 min-w-0">
 
           {/* Toolbar */}
@@ -272,32 +243,26 @@ export default function CollectionLayout() {
             <p className="text-[12px] text-cream/40">
               Showing {paginated.length} of {filtered.length} specimens
             </p>
-            <div
-              className="flex items-center gap-2 px-4 py-2"
-              style={{ border: '1px solid rgba(255,255,255,0.10)', background: 'rgba(255,255,255,0.02)' }}
-            >
+            <div className="panel flex items-center gap-2 px-4 py-2">
               <span className="text-[11px] text-cream/40">Sort by:</span>
               <select
                 value={sortBy}
                 onChange={e => { setSortBy(e.target.value); setCurrentPage(1); }}
-                className="bg-transparent outline-none text-[11px] text-cream/70 cursor-pointer"
-                style={{ appearance: 'none', paddingRight: '20px' }}
+                className="bg-transparent appearance-none outline-none text-[11px] text-cream/70 cursor-pointer"
               >
                 {SORT_OPTIONS.map(opt => (
-                  <option key={opt} value={opt} style={{ background: '#141210', color: '#e8e0d5' }}>
-                    {opt}
-                  </option>
+                  <option key={opt} value={opt} className="bg-surface text-cream">{opt}</option>
                 ))}
               </select>
-              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(232,224,213,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="6 9 12 15 18 9" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cream/40">
+                <polyline points="6 9 12 15 18 9"/>
               </svg>
             </div>
           </div>
 
           {/* Grid */}
           {paginated.length > 0 ? (
-            <div className="grid grid-cols-3 gap-x-8 gap-y-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-8 gap-y-10 md:gap-y-12">
               {paginated.map((specimen, i) => (
                 <CollectionCard key={`${specimen.name}-${i}`} specimen={specimen} />
               ))}
@@ -320,26 +285,23 @@ export default function CollectionLayout() {
               <button
                 onClick={() => goToPage(page - 1)}
                 disabled={page === 1}
-                className="w-9 h-9 flex items-center justify-center text-cream/35 hover:text-cream disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
-                style={{ border: '1px solid rgba(255,255,255,0.10)' }}
+                className="w-9 h-9 flex items-center justify-center border border-white/10 text-cream/35 hover:text-cream disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
                 aria-label="Previous page"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
+                  <polyline points="15 18 9 12 15 6"/>
                 </svg>
               </button>
 
-              {pageNumbers.map(n => (
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
                 <button
                   key={n}
                   onClick={() => goToPage(n)}
-                  className="w-9 h-9 flex items-center justify-center text-[12px] transition-all duration-150"
-                  style={{
-                    border: '1px solid',
-                    borderColor: page === n ? '#c8364a' : 'rgba(255,255,255,0.10)',
-                    background: page === n ? '#c8364a' : 'transparent',
-                    color: page === n ? '#e8e0d5' : 'rgba(232,224,213,0.4)',
-                  }}
+                  className={`w-9 h-9 flex items-center justify-center text-[12px] border transition-all duration-150 ${
+                    page === n
+                      ? 'border-accent bg-accent text-cream'
+                      : 'border-white/10 bg-transparent text-cream/40 hover:text-cream/70'
+                  }`}
                 >
                   {n}
                 </button>
@@ -348,12 +310,11 @@ export default function CollectionLayout() {
               <button
                 onClick={() => goToPage(page + 1)}
                 disabled={page === totalPages}
-                className="w-9 h-9 flex items-center justify-center text-cream/35 hover:text-cream disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
-                style={{ border: '1px solid rgba(255,255,255,0.10)' }}
+                className="w-9 h-9 flex items-center justify-center border border-white/10 text-cream/35 hover:text-cream disabled:opacity-20 disabled:cursor-not-allowed transition-colors"
                 aria-label="Next page"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
+                  <polyline points="9 18 15 12 9 6"/>
                 </svg>
               </button>
             </div>

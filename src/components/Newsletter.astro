@@ -24,13 +24,12 @@
       <input
         type="email"
         placeholder="Enter your email"
-        class="flex-1 px-5 py-3.5 text-[13px] text-cream placeholder-cream/25 bg-transparent outline-none"
-        style="border: 1px solid rgba(255,255,255,0.12); border-bottom-color: rgba(255,255,255,0.12); sm:border-right: none;"
+        class="newsletter-input flex-1 px-5 py-3.5 text-[13px] text-cream bg-transparent outline-none"
       />
       <button
         type="submit"
-        class="px-7 py-3.5 text-[11px] tracking-[0.18em] uppercase text-cream font-medium"
-        style="background: #c8364a; border: 1px solid #c8364a; white-space: nowrap;"
+        class="px-7 py-3.5 text-[11px] tracking-[0.18em] uppercase text-cream font-medium whitespace-nowrap"
+        style="background: #c8364a; border: 1px solid #c8364a;"
       >
         Subscribe
       </button>
@@ -39,9 +38,12 @@
 </section>
 
 <style>
+  .newsletter-input {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
   @media (min-width: 640px) {
-    form input {
-      border-right: none !important;
+    .newsletter-input {
+      border-right: none;
     }
   }
 </style>
