@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import CollectionHeader from '../components/CollectionHeader.astro';
+import CollectionLayout from '../components/CollectionLayout';
+import SimpleFooter from '../components/SimpleFooter.astro';
+---
+
+<Layout>
+  <Navbar activePage="collection" cartCount={2} />
+  <main>
+    <CollectionHeader />
+    <CollectionLayout client:only="react" />
+  </main>
+  <SimpleFooter />
+</Layout>
