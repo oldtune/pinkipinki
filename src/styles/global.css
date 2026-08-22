@@ -12,6 +12,15 @@
   --font-sans: "Inter", sans-serif;
 }
 
+:root {
+  --glass-surface: rgba(232, 224, 213, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(16px) saturate(140%);
+  --shadow-vignette-sm: inset 0 0 50px rgba(12, 10, 9, 0.45);
+  --shadow-vignette-lg: inset 0 0 80px rgba(12, 10, 9, 0.6);
+  --color-accent-selection: rgba(200, 54, 74, 0.4);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -28,10 +37,23 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;
+  position: relative;
+}
+
+/* Matte grain — keeps large flat dark sections from reading flat/plasticky */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-selection);
   color: var(--color-cream);
 }
 
@@ -45,10 +67,20 @@ body {
     background: rgba(255, 255, 255, 0.06);
   }
 
+  /* Frosted glass surface — the shared base for any floating/elevated panel */
+  .glass-panel {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+  }
+
   /* Subtle bordered panel — search bars, dropdowns, filter containers */
   .panel {
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-surface);
   }
 
   /* Form field — inputs, textareas, selects */
@@ -92,6 +124,120 @@ body {
   .btn-accent:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+  }
+
+  /* Specimen media — desaturated by default, blooms into color on hover.
+     Mirrors the diaphonization process itself: hidden color, revealed. */
+  .specimen-frame {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .specimen-img {
+    filter: grayscale(55%) contrast(1.05) brightness(0.9);
+    transition: filter 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .specimen-frame:hover .specimen-img {
+    filter: grayscale(0%) contrast(1) brightness(1);
+    transform: scale(1.045);
+  }
+  .specimen-index {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgba(232, 224, 213, 0.55);
+  }
+  .specimen-label {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .specimen-frame:hover .specimen-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (hover: none) {
+    /* Touch devices can't hover — keep the label legible without it */
+    .specimen-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Staggered entrance for grids — pair with an inline animation-delay */
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal-up {
+    animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Text-only filter toggle — replaces checkbox-square UI */
+  .filter-toggle {
+    position: relative;
+    width: fit-content;
+    padding-bottom: 2px;
+  }
+  .filter-toggle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 0;
+    background: var(--color-accent);
+    transition: width 0.25s ease;
+  }
+  .filter-toggle:hover::after,
+  .filter-toggle.is-active::after {
+    width: 100%;
+  }
+
+  /* Category browse icon — a ring badge that lights up in accent when active */
+  .category-icon-btn {
+    color: rgba(232, 224, 213, 0.45);
+    transition: color 0.25s ease;
+  }
+  .category-icon-btn:hover {
+    color: rgba(232, 224, 213, 0.8);
+  }
+  .category-icon-btn.is-active {
+    color: var(--color-cream);
+  }
+  .category-icon-ring {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .category-icon-btn:hover .category-icon-ring {
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
+  }
+  .category-icon-btn.is-active .category-icon-ring {
+    border-color: var(--color-accent);
+    background: rgba(200, 54, 74, 0.1);
+    box-shadow: 0 0 0 1px rgba(200, 54, 74, 0.15), 0 8px 24px -8px rgba(200, 54, 74, 0.4);
+  }
+
+  /* Minimal underlined field — replaces boxed search/sort controls */
+  .field-line {
+    border-bottom: 1px solid var(--glass-border);
+    transition: border-color 0.2s;
+  }
+  .field-line:focus-within {
+    border-color: rgba(255, 255, 255, 0.28);
   }
 
   /* Ghost / outline button */

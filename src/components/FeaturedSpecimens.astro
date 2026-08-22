@@ -2,10 +2,10 @@
 import SpecimenCard from './SpecimenCard.astro';
 
 const specimens = [
-  { name: 'Pacific Tree Frog',  latinName: 'Pseudacris regilla',        price: '$485'   },
-  { name: 'Dwarf Seahorse',     latinName: 'Hippocampus zosterae',      price: '$650'   },
-  { name: 'Veiled Chameleon',   latinName: 'Chamaeleo calyptratus',     price: '$1,250' },
-  { name: 'Pipistrelle Bat',    latinName: 'Pipistrellus pipistrellus', price: '$890'   },
+  { name: 'Pacific Tree Frog',  latinName: 'Pseudacris regilla'        },
+  { name: 'Dwarf Seahorse',     latinName: 'Hippocampus zosterae'      },
+  { name: 'Veiled Chameleon',   latinName: 'Chamaeleo calyptratus'     },
+  { name: 'Pipistrelle Bat',    latinName: 'Pipistrellus pipistrellus' },
 ];
 ---
 
@@ -39,9 +39,9 @@ const specimens = [
     <div class="w-full mb-8 md:mb-10" style="height: 1px; background: rgba(255,255,255,0.06);"></div>
 
     <!-- Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8">
-      {specimens.map(specimen => (
-        <SpecimenCard {...specimen} />
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      {specimens.map((specimen, i) => (
+        <SpecimenCard {...specimen} index={i} />
       ))}
     </div>
 

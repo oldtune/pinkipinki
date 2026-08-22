@@ -4,34 +4,28 @@ import specimenImg from '../assets/specimen.jpg';
 interface Props {
   name: string;
   latinName: string;
-  price: string;
+  index: number;
 }
 
-const { name, latinName, price } = Astro.props;
+const { name, latinName, index } = Astro.props;
 ---
 
-<article class="group flex flex-col gap-0 cursor-pointer">
-  <!-- Image container -->
-  <div class="relative overflow-hidden aspect-[4/3] mb-4" style="background: #0f0d0c;">
+<article class="reveal-up flex flex-col gap-0" style={{ animationDelay: `${index * 60}ms` }}>
+  <div class="specimen-frame aspect-[4/5]" style="background: #0f0d0c;">
+    <span class="specimen-index">{String(index + 1).padStart(2, '0')}</span>
     <img
       src={specimenImg.src}
       alt={name}
-      class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      class="specimen-img w-full h-full object-cover"
     />
-    <!-- vignette -->
-    <div class="absolute inset-0" style="box-shadow: inset 0 0 50px rgba(12,10,9,0.45);"></div>
-  </div>
-
-  <!-- Info -->
-  <div class="flex flex-col gap-1 px-0.5">
-    <h3 class="text-cream text-[14px] font-medium tracking-wide leading-tight">
-      {name}
-    </h3>
-    <p class="text-muted text-[11px] italic" style="font-family: 'Cormorant Garamond', serif;">
-      {latinName}
-    </p>
-    <p class="text-accent text-[13px] mt-0.5 font-light">
-      {price}
-    </p>
+    <div class="absolute inset-0 pointer-events-none" style="box-shadow: var(--shadow-vignette-sm);"></div>
+    <div class="specimen-label glass-panel absolute inset-x-0 bottom-0 px-4 py-3">
+      <h3 class="font-display text-cream text-[1rem] font-normal leading-tight">
+        {name}
+      </h3>
+      <p class="font-display text-cream/50 text-[11px] italic mt-0.5">
+        {latinName}
+      </p>
+    </div>
   </div>
 </article>
