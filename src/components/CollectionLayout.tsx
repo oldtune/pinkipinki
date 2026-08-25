@@ -168,7 +168,7 @@ export default function CollectionLayout() {
                 onClick={() => setSelectedSize(selectedSize === size ? null : size)}
                 className={`px-3 py-1.5 text-[11px] tracking-wide border transition-all duration-150 ${
                   selectedSize === size
-                    ? 'border-accent bg-accent/10 text-accent-light'
+                    ? 'border-accent-2 bg-accent-2/10 text-accent-2'
                     : 'border-white/15 bg-transparent text-cream/45 hover:text-cream/70'
                 }`}
               >
@@ -198,7 +198,7 @@ export default function CollectionLayout() {
 
       {/* Grid — keyed on the active browse mode so switching categories replays a light entrance transition */}
       {filtered.length > 0 ? (
-        <div key={gridKey} className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-6 md:gap-x-8 gap-y-12 md:gap-y-16">
+        <div key={gridKey} className="specimen-grid grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-6 md:gap-x-8 gap-y-12 md:gap-y-16">
           {filtered.map((specimen, i) => (
             <CollectionCard key={specimen.name} specimen={specimen} index={i} />
           ))}

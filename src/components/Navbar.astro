@@ -23,7 +23,7 @@ const navLinks = [
       href="/"
       class="font-display text-cream tracking-[0.32em] uppercase text-sm font-medium hover:text-cream/80 transition-colors"
     >
-      Ossuary
+      Ossuary<span style="color: var(--color-accent);">.</span>
     </a>
 
     <!-- Desktop nav -->
@@ -34,8 +34,8 @@ const navLinks = [
           <li>
             <a
               href={link.href}
-              class={`text-[11px] tracking-[0.18em] uppercase transition-colors duration-200 ${
-                isActive ? 'text-cream font-medium' : 'text-cream/50 hover:text-cream'
+              class={`filter-toggle text-[11px] tracking-[0.18em] uppercase transition-colors duration-200 ${
+                isActive ? 'text-cream font-medium is-active' : 'text-cream/50 hover:text-cream'
               }`}
             >
               {link.label}
@@ -76,8 +76,8 @@ const navLinks = [
           <li>
             <a
               href={link.href}
-              class={`text-[12px] tracking-[0.18em] uppercase transition-colors duration-200 ${
-                isActive ? 'text-cream font-medium' : 'text-cream/50'
+              class={`filter-toggle text-[12px] tracking-[0.18em] uppercase transition-colors duration-200 ${
+                isActive ? 'text-cream font-medium is-active' : 'text-cream/50'
               }`}
             >
               {link.label}

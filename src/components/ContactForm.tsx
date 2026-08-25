@@ -19,7 +19,7 @@ export default function ContactForm() {
   if (status === 'sent') {
     return (
       <div className="panel flex flex-col items-center justify-center gap-5 py-16 text-center">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c8364a" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#cc0016" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
         </svg>
         <div className="flex flex-col gap-2">

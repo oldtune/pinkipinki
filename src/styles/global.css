@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #c8364a;
-  --color-accent-light: #e05070;
+  --color-accent: #cc0016;
+  --color-accent-light: #dd0e24;
+  --color-accent-2: #05a8b4;
   --color-bg: #0c0a09;
   --color-surface: #141210;
   --color-surface-2: #1a1614;
@@ -18,7 +19,7 @@
   --glass-blur: blur(16px) saturate(140%);
   --shadow-vignette-sm: inset 0 0 50px rgba(12, 10, 9, 0.45);
   --shadow-vignette-lg: inset 0 0 80px rgba(12, 10, 9, 0.6);
-  --color-accent-selection: rgba(200, 54, 74, 0.4);
+  --color-accent-selection: rgba(204, 0, 22, 0.4);
 }
 
 *, *::before, *::after {
@@ -55,6 +56,25 @@ body::before {
 ::selection {
   background-color: var(--color-accent-selection);
   color: var(--color-cream);
+}
+
+/* Keyboard focus — teal, kept distinct from the red action/hover color so
+   it reads as its own signal rather than a hover state. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 3px;
+}
+
+/* .field-line's own border-color:focus-within swap is the focus indicator
+   for its input/select — the boxed outline above would clash with that
+   minimal underline treatment, so it's suppressed here specifically. */
+.field-line :focus-visible {
+  outline: none;
 }
 
 /* ── Reusable component classes ────────────────────────────── */
@@ -127,19 +147,43 @@ body::before {
   }
 
   /* Specimen media — desaturated by default, blooms into color on hover.
-     Mirrors the diaphonization process itself: hidden color, revealed. */
+     Mirrors the diaphonization process itself: hidden color, revealed.
+     Cards also tilt in 3D toward the cursor (see the pointermove listener
+     in Layout.astro) — .specimen-grid provides the perspective context. */
+  .specimen-grid {
+    perspective: 1400px;
+  }
   .specimen-frame {
     position: relative;
     overflow: hidden;
     cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 18px 28px -14px rgba(0, 0, 0, 0.65),
+      0 40px 60px -28px rgba(0, 0, 0, 0.6);
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg);
+    transition: transform 0.12s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+  }
+  .specimen-frame:hover {
+    border-color: rgba(204, 0, 22, 0.35);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.10) inset,
+      0 26px 36px -16px rgba(0, 0, 0, 0.7),
+      0 60px 80px -30px rgba(0, 0, 0, 0.65),
+      0 0 50px -12px rgba(204, 0, 22, 0.35),
+      0 0 80px -18px rgba(5, 168, 180, 0.32);
   }
   .specimen-img {
     filter: grayscale(55%) contrast(1.05) brightness(0.9);
-    transition: filter 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateZ(0px) scale(1);
+    transition: filter 0.9s ease, transform 0.12s ease-out;
   }
   .specimen-frame:hover .specimen-img {
     filter: grayscale(0%) contrast(1) brightness(1);
-    transform: scale(1.045);
+    transform: translateZ(32px) scale(1.06);
   }
   .specimen-index {
     position: absolute;
@@ -150,23 +194,42 @@ body::before {
     font-style: italic;
     font-size: 0.7rem;
     letter-spacing: 0.08em;
-    color: rgba(232, 224, 213, 0.55);
+    color: var(--color-accent-2);
+    transform: translateZ(46px);
+    cursor: auto;
   }
   .specimen-label {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(8px) translateZ(40px);
     transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: auto;
   }
   .specimen-frame:hover .specimen-label {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateZ(40px);
   }
   @media (hover: none) {
     /* Touch devices can't hover — keep the label legible without it */
     .specimen-label {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) translateZ(0px);
     }
+  }
+
+  /* Specular highlight that tracks the cursor, set via --mx/--my in Layout.astro */
+  .specimen-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.28), transparent 42%);
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .specimen-frame:hover::after {
+    opacity: 1;
   }
 
   /* Staggered entrance for grids — pair with an inline animation-delay */
@@ -178,7 +241,9 @@ body::before {
     animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* Text-only filter toggle — replaces checkbox-square UI */
+  /* Text-only toggle — an underline that reveals on hover or .is-active.
+     Used by Navbar's active-page link; also available for any future
+     text-only filter control. */
   .filter-toggle {
     position: relative;
     width: fit-content;
@@ -191,7 +256,7 @@ body::before {
     bottom: 0;
     height: 1px;
     width: 0;
-    background: var(--color-accent);
+    background: var(--color-accent-2);
     transition: width 0.25s ease;
   }
   .filter-toggle:hover::after,
@@ -226,18 +291,21 @@ body::before {
     transform: translateY(-2px);
   }
   .category-icon-btn.is-active .category-icon-ring {
-    border-color: var(--color-accent);
-    background: rgba(200, 54, 74, 0.1);
-    box-shadow: 0 0 0 1px rgba(200, 54, 74, 0.15), 0 8px 24px -8px rgba(200, 54, 74, 0.4);
+    border-color: var(--color-accent-2);
+    background: rgba(5, 168, 180, 0.1);
+    box-shadow: 0 0 0 1px rgba(5, 168, 180, 0.15), 0 8px 24px -8px rgba(5, 168, 180, 0.4);
   }
 
-  /* Minimal underlined field — replaces boxed search/sort controls */
+  /* Minimal underlined field — replaces boxed search/sort controls.
+     The underline itself is the focus indicator here (see the unlayered
+     .field-line :focus-visible override near the top of this file, which
+     has to live outside @layer to actually beat the generic outline rule). */
   .field-line {
     border-bottom: 1px solid var(--glass-border);
     transition: border-color 0.2s;
   }
   .field-line:focus-within {
-    border-color: rgba(255, 255, 255, 0.28);
+    border-color: var(--color-accent-2);
   }
 
   /* Ghost / outline button */

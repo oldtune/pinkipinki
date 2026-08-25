@@ -15,7 +15,7 @@ const specimens = [
     <!-- Section header -->
     <div class="flex items-end justify-between mb-10 md:mb-12">
       <div class="flex flex-col gap-3">
-        <span class="text-[10px] tracking-[0.28em] uppercase text-accent">
+        <span class="text-[10px] tracking-[0.28em] uppercase text-accent-2">
           Curated Collection
         </span>
         <h2 class="font-display text-cream font-light" style="font-size: clamp(1.8rem, 3vw, 2.8rem);">
@@ -39,7 +39,7 @@ const specimens = [
     <div class="w-full mb-8 md:mb-10" style="height: 1px; background: rgba(255,255,255,0.06);"></div>
 
     <!-- Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+    <div class="specimen-grid grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
       {specimens.map((specimen, i) => (
         <SpecimenCard {...specimen} index={i} />
       ))}
