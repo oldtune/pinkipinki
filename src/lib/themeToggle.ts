@@ -1,3 +1,5 @@
+import { crossFade } from './crossFade';
+
 export type Theme = 'light' | 'dark';
 
 export const THEME_CHANGE_EVENT = 'themechange';
@@ -19,10 +21,12 @@ export const bindThemeToggle = (key: string): void => {
     label();
     button.addEventListener('click', () => {
       const next = oppositeTheme(root.dataset.theme);
-      root.dataset.theme = next;
       store(key, next);
-      label();
-      window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT));
+      crossFade(() => {
+        root.dataset.theme = next;
+        label();
+        window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT));
+      });
     });
   });
 };

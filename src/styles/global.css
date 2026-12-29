@@ -383,3 +383,8 @@ textarea:focus-visible,
 :root:not([data-theme='dark']) .theme-toggle__sun {
   display: none;
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
