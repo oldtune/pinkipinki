@@ -11,7 +11,7 @@ const { quote, attribution, buttonLabel, buttonHref } = Astro.props;
 
 <section
   class="py-20 md:py-24 px-6 md:px-10 text-center relative overflow-hidden"
-  style="background: linear-gradient(180deg, #0c0a09 0%, #12090b 50%, #0c0a09 100%);"
+  style="background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface-2) 50%, var(--color-bg) 100%);"
 >
   <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(204,0,22,0.05) 0%, transparent 70%);"></div>
   <div class="max-w-[580px] mx-auto relative z-10 flex flex-col gap-6">
@@ -21,7 +21,7 @@ const { quote, attribution, buttonLabel, buttonHref } = Astro.props;
     <span class="text-[11px] tracking-[0.2em] uppercase text-cream/25">{attribution}</span>
     <a
       href={buttonHref}
-      class="self-center mt-4 inline-flex items-center gap-2 px-6 py-3 text-[11px] tracking-[0.18em] uppercase text-accent hover:bg-accent hover:text-cream transition-all duration-300"
+      class="self-center mt-4 inline-flex items-center gap-2 px-6 py-3 text-[11px] tracking-[0.18em] uppercase text-accent hover:bg-accent hover:text-white transition-all duration-300"
       style="border: 1px solid #cc0016;"
     >
       {buttonLabel}

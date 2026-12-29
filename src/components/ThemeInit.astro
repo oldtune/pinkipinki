@@ -1,0 +1,12 @@
+<script is:inline>
+  {
+    let stored = null;
+    try {
+      stored = localStorage.getItem('pinki-theme');
+    } catch {
+      stored = null;
+    }
+    const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : system;
+  }
+</script>

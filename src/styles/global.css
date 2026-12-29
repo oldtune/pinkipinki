@@ -14,12 +14,48 @@
 }
 
 :root {
-  --glass-surface: rgba(232, 224, 213, 0.04);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: blur(16px) saturate(140%);
   --shadow-vignette-sm: inset 0 0 50px rgba(12, 10, 9, 0.45);
   --shadow-vignette-lg: inset 0 0 80px rgba(12, 10, 9, 0.6);
   --color-accent-selection: rgba(204, 0, 22, 0.4);
+  --color-on-accent: #e8e0d5;
+  --glass-surface: rgba(232, 224, 213, 0.04);
+}
+
+/* Light theme. Photo cards keep the dark values because their text sits on the image. */
+:root[data-theme='light'] {
+  --color-accent-2: #047078;
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1ece4;
+  --color-cream: #1f1915;
+  --color-muted: #6f645c;
+  --color-on-accent: #ffffff;
+  --glass-surface: rgba(31, 25, 21, 0.03);
+  --glass-border: rgba(31, 25, 21, 0.12);
+}
+
+:root[data-theme='light'] .specimen-frame {
+  --color-cream: #e8e0d5;
+  --color-accent-2: #05a8b4;
+}
+
+:root[data-theme='light'] .specimen-frame,
+:root[data-theme='light'] .specimen-frame:hover {
+  box-shadow: 0 10px 20px -14px rgba(31, 25, 21, 0.35);
+}
+
+:root[data-theme='light'] .specimen-label {
+  background: rgba(12, 10, 9, 0.6);
+}
+
+:root[data-theme='light'] :is(.text-cream\/25, .text-cream\/35, .text-cream\/40, .text-cream\/45, .text-cream\/50) {
+  color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+}
+
+:root[data-theme='light'] .hover\:text-cream:hover {
+  color: var(--color-cream);
 }
 
 *, *::before, *::after {
@@ -84,7 +120,7 @@ textarea:focus-visible,
   .divider {
     width: 100%;
     height: 1px;
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--color-cream) 6%, transparent);
   }
 
   /* Frosted glass surface — the shared base for any floating/elevated panel */
@@ -110,15 +146,15 @@ textarea:focus-visible,
     font-size: 0.8125rem;
     color: var(--color-cream);
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border: 1px solid color-mix(in srgb, var(--color-cream) 10%, transparent);
     outline: none;
     transition: border-color 0.2s;
   }
   .field::placeholder {
-    color: rgba(232, 224, 213, 0.25);
+    color: color-mix(in srgb, var(--color-cream) 25%, transparent);
   }
   .field:focus {
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: color-mix(in srgb, var(--color-cream) 22%, transparent);
   }
 
   /* Accent filled button */
@@ -130,7 +166,7 @@ textarea:focus-visible,
     font-size: 0.6875rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-cream);
+    color: var(--color-on-accent);
     background: var(--color-accent);
     border: 1px solid var(--color-accent);
     white-space: nowrap;
@@ -157,9 +193,9 @@ textarea:focus-visible,
     position: relative;
     overflow: hidden;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid color-mix(in srgb, var(--color-cream) 7%, transparent);
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 1px 0 color-mix(in srgb, var(--color-cream) 6%, transparent) inset,
       0 18px 28px -14px rgba(0, 0, 0, 0.65),
       0 40px 60px -28px rgba(0, 0, 0, 0.6);
     transform-style: preserve-3d;
@@ -170,7 +206,7 @@ textarea:focus-visible,
   .specimen-frame:hover {
     border-color: rgba(204, 0, 22, 0.35);
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.10) inset,
+      0 1px 0 color-mix(in srgb, var(--color-cream) 10%, transparent) inset,
       0 26px 36px -16px rgba(0, 0, 0, 0.7),
       0 60px 80px -30px rgba(0, 0, 0, 0.65),
       0 0 50px -12px rgba(204, 0, 22, 0.35),
@@ -223,7 +259,7 @@ textarea:focus-visible,
     inset: 0;
     z-index: 11;
     pointer-events: none;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.28), transparent 42%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--color-cream) 28%, transparent), transparent 42%);
     mix-blend-mode: overlay;
     opacity: 0;
     transition: opacity 0.25s ease;
@@ -266,11 +302,11 @@ textarea:focus-visible,
 
   /* Category browse icon — a ring badge that lights up in accent when active */
   .category-icon-btn {
-    color: rgba(232, 224, 213, 0.45);
+    color: color-mix(in srgb, var(--color-cream) 45%, transparent);
     transition: color 0.25s ease;
   }
   .category-icon-btn:hover {
-    color: rgba(232, 224, 213, 0.8);
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
   }
   .category-icon-btn.is-active {
     color: var(--color-cream);
@@ -282,12 +318,12 @@ textarea:focus-visible,
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid color-mix(in srgb, var(--color-cream) 12%, transparent);
+    background: color-mix(in srgb, var(--color-cream) 2%, transparent);
     transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .category-icon-btn:hover .category-icon-ring {
-    border-color: rgba(255, 255, 255, 0.24);
+    border-color: color-mix(in srgb, var(--color-cream) 24%, transparent);
     transform: translateY(-2px);
   }
   .category-icon-btn.is-active .category-icon-ring {
@@ -317,14 +353,33 @@ textarea:focus-visible,
     font-size: 0.6875rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(232, 224, 213, 0.5);
+    color: color-mix(in srgb, var(--color-cream) 50%, transparent);
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid color-mix(in srgb, var(--color-cream) 14%, transparent);
     cursor: pointer;
     transition: color 0.2s, border-color 0.2s;
   }
   .btn-ghost:hover {
     color: var(--color-cream);
-    border-color: rgba(255, 255, 255, 0.28);
+    border-color: color-mix(in srgb, var(--color-cream) 28%, transparent);
   }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+:root[data-theme='dark'] .theme-toggle__moon,
+:root:not([data-theme='dark']) .theme-toggle__sun {
+  display: none;
 }

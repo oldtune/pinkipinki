@@ -169,7 +169,7 @@ export default function CollectionLayout() {
                 className={`px-3 py-1.5 text-[11px] tracking-wide border transition-all duration-150 ${
                   selectedSize === size
                     ? 'border-accent-2 bg-accent-2/10 text-accent-2'
-                    : 'border-white/15 bg-transparent text-cream/45 hover:text-cream/70'
+                    : 'border-cream/15 bg-transparent text-cream/45 hover:text-cream/70'
                 }`}
               >
                 {size}
